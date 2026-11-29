@@ -8,3 +8,9 @@ results.html
 
 # Local virtual environment
 .venv/
+
+# Local assistant settings
+.claude/
+CLAUDE.md
+.gemini/
+GEMINI.md
