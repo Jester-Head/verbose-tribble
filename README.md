@@ -6,6 +6,10 @@ A Python script that utilizes scheduled Autoruns executions to monitor automatic
 
 Entries that VirusTotal flags are shown on a local web page.
 
+![The flagged entries page, rendered from sample data](docs/flagged-entries.png)
+
+*The flagged entries page, shown with sample data.*
+
 ### Dependencies
 
 - Python 3.10 or later
@@ -14,11 +18,18 @@ Entries that VirusTotal flags are shown on a local web page.
 
 ### Installing
 
-1) Download the project and unzip it to a friendly directory
+1) Download the project and unzip it to any folder, for example C:\logger. bat.bat and main.py keep their output files in that folder
 2) Install the Python dependencies with `pip install -r requirements.txt`
-3) Install Autoruns by downloading it and placing the files into "C:\Program Files\SysinternalsSuite". If you install it somewhere else, update the `AUTORUNSC` path at the top of bat.bat
-4) Open Task Scheduler in Windows, right-click and import a task, select the autorunsc.xml file, and hit OK
-5) Place the Python files and bat.bat into a directory with the path C:\logger
+3) Install Autoruns by downloading it and placing the files into "C:\Program Files\SysinternalsSuite". If you install it somewhere else, set `AUTORUNSC` in [config.ini](config.ini)
+4) Create the scheduled task. Open PowerShell as administrator in the project folder and run:
+
+   ```powershell
+   $task = [xml](Get-Content .\autorunsc.xml -Raw)
+   $task.Task.Actions.Exec.Command = '"' + (Join-Path $PWD.ProviderPath bat.bat) + '"'
+   Register-ScheduledTask -TaskName autorunsc -Xml $task.OuterXml
+   ```
+
+   You can also import autorunsc.xml in Task Scheduler. If the project isn't in C:\logger, change the task's action to point at bat.bat in your folder.
 
 ### Executing program
 
