@@ -24,7 +24,9 @@ Entries that VirusTotal flags are shown on a local web page.
 4) Create the scheduled task. Open PowerShell as administrator in the project folder and run:
 
    ```powershell
-   Register-ScheduledTask -TaskName autorunsc -Xml ((Get-Content .\autorunsc.xml -Raw).Replace('C:\logger', $PWD.ProviderPath))
+   $task = [xml](Get-Content .\autorunsc.xml -Raw)
+   $task.Task.Actions.Exec.Command = '"' + (Join-Path $PWD.ProviderPath bat.bat) + '"'
+   Register-ScheduledTask -TaskName autorunsc -Xml $task.OuterXml
    ```
 
    You can also import autorunsc.xml in Task Scheduler. If the project isn't in C:\logger, change the task's action to point at bat.bat in your folder.
