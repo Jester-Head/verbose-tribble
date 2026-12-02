@@ -11,7 +11,7 @@ import watchdog.observers
 import process as p
 from serv import MyServer, RESULTS_FILE
 
-LOG_DIR = Path(r'C:\logger')
+LOG_DIR = Path(__file__).resolve().parent
 OUTPUT_FILE = LOG_DIR / 'output.txt'
 DONE_FILE_NAME = 'done.txt'
 
@@ -91,7 +91,7 @@ def write_processes_file(process_list, threshold=1):
 if __name__ == "__main__":
     event_handler = Handler()
     observer = watchdog.observers.Observer()
-    observer.schedule(event_handler, path=str(LOG_DIR), recursive=True)
+    observer.schedule(event_handler, path=str(LOG_DIR), recursive=False)
     observer.start()
     hostName = 'localhost'
     serverPort = 8080
