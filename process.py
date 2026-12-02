@@ -7,11 +7,9 @@ class Process:
         self.vt_detection = vt_detection
         self.vt_permalink = vt_permalink
 
-    # Display vt score and link
     def vt_str(self):
         return f'VT Score: {self.vt_detection}, {self.vt_permalink}'
 
-    # Display full object
     def __str__(self):
         return f'{self.signer},{self.company},{self.image_path},{self.vt_detection},{self.vt_permalink} '
 
