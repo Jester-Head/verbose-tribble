@@ -73,7 +73,6 @@ def add_process():
     return process_list
 
 
-# Displays results in webserver
 def write_processes_file(process_list, threshold=1):
     """Writes results to HTML file"""
     my_table = []
